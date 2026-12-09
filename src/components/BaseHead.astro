@@ -17,12 +17,15 @@ interface Props {
 	type?: 'article' | 'website';
 	/** Keeps a page out of search results and out of the analytics. */
 	noindex?: boolean;
+	/** Site-relative path to the page's Markdown counterpart, e.g. `/blog/cat/slug.md`. */
+	markdownUrl?: string;
 }
 
 const {
 	author,
 	description,
 	image,
+	markdownUrl,
 	ogImage,
 	publishedTime,
 	tags = [],
@@ -32,6 +35,9 @@ const {
 } = Astro.props;
 const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const feedURL = Astro.site ? new URL('rss.xml', Astro.site) : undefined;
+const llmsURL = Astro.site ? new URL('llms.txt', Astro.site) : undefined;
+const markdownAlternateURL =
+	markdownUrl && Astro.site ? new URL(markdownUrl, Astro.site) : undefined;
 const card = image ? { src: image.src, width: image.width, height: image.height } : undefined;
 const socialCard = ogImage ? { src: ogImage, ...OG_SIZE } : card;
 // Social crawlers do not resolve relative paths, so the built asset URL has to be absolute.
@@ -74,6 +80,12 @@ const socialImage = socialCard && Astro.site ? new URL(socialCard.src, Astro.sit
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 {feedURL && <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={feedURL} />}
+{
+	markdownAlternateURL && (
+		<link rel="alternate" type="text/markdown" title={title} href={markdownAlternateURL} />
+	)
+}
+{!noindex && llmsURL && <link rel="alternate" type="text/plain" title="LLMs Index" href={llmsURL} />}
 {canonicalURL && <link rel="canonical" href={canonicalURL} />}
 <title>{title}</title>
 <meta property="og:type" content={type} />

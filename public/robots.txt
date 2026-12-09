@@ -1,3 +1,5 @@
+# All search engines and AI agents are welcome.
+# Machine-readable site index: https://bwh.tech/llms.txt
 User-agent: *
 Allow: /
 

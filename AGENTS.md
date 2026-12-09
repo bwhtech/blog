@@ -294,6 +294,37 @@ none, so the engagement endpoints return 500 there and the island renders its
 error state — set the development credentials on those contexts if you would
 rather previews worked against a dev OS site.
 
+## Markdown for agents and `llms.txt`
+
+Every public page has a static Markdown counterpart built alongside its HTML:
+
+- `/index.md`, `/blog.md`, `/train-your-team.md`, `/author/<id>.md`, and
+  `/blog/<category>/<slug>.md` (from `src/pages/**/*.md.ts` and
+  `src/utils/markdown.ts`).
+- `/llms.txt` (curated site index per llmstxt.org) and `/llms-full.txt`
+  (single-file concatenation of every published blog post).
+- Each HTML page advertises its Markdown twin with
+  `<link rel="alternate" type="text/markdown" ...>` and links `/llms.txt` in
+  `BaseHead.astro`; blog posts also emit `BlogPosting` JSON-LD.
+
+Content negotiation is handled by two Netlify Edge Functions in
+`netlify/edge-functions/`, sharing `netlify/lib/negotiate.ts`:
+
+- `markdown-negotiation.ts` is scoped with `header: { accept: 'text/markdown' }`
+  so normal browser traffic never invokes it. When a client sends
+  `Accept: text/markdown` with quality at least as high as `text/html`, it
+  fetches the pre-built `.md` asset and returns it with `Content-Type:
+  text/markdown; charset=utf-8`, `Vary: Accept`, `Netlify-Vary: header=Accept`,
+  `X-Markdown-Tokens`, `Content-Signal`, and a canonical `Link` header.
+- `markdown-routes.ts` sets the same headers on direct `.md` and `/llms*.txt`
+  requests and 301-redirects `/.md` and `/index.md` aliases (such as
+  `/blog/<cat>/<slug>/.md`) to the canonical `.md` path.
+- `markdownNegotiation()` in `astro.config.mjs` replays both behaviours in
+  `astro dev`, off the same `netlify/lib/negotiate.ts` helpers.
+- Do not sniff `User-Agent` to swap HTML for Markdown — stick to RFC 9110
+  `Accept` negotiation so CDN caching (`Vary: Accept`) and search crawlers stay
+  clean.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
