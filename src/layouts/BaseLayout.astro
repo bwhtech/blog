@@ -17,12 +17,14 @@ interface Props {
 	tags?: string[];
 	type?: 'article' | 'website';
 	noindex?: boolean;
+	markdownUrl?: string;
 }
 
 const {
 	author,
 	description,
 	image,
+	markdownUrl,
 	noindex,
 	ogImage,
 	publishedTime,
@@ -46,6 +48,7 @@ const documentTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`
 			tags={tags}
 			type={type}
 			noindex={noindex}
+			markdownUrl={markdownUrl}
 		/>
 		<slot name="head" />
 	</head>

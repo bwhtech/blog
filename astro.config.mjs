@@ -6,6 +6,11 @@ import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import { defineConfig } from 'astro/config';
 import { barrelImports, lucideIcons } from 'frappe-ui/vite';
+import {
+	prefersMarkdown,
+	resolveMarkdownPath,
+	resolveMarkdownRedirect,
+} from './netlify/lib/negotiate.ts';
 
 /**
  * frappe-ui's barrel imports `dayjs/esm`, and that import survives tree-shaking
@@ -85,6 +90,50 @@ function netlifyRedirects() {
 	};
 }
 
+/**
+ * Mirrors `netlify/edge-functions/markdown-negotiation.ts` and
+ * `markdown-routes.ts` in `astro dev`: rewrites requests with
+ * `Accept: text/markdown` to their `.md` endpoint, and 301-redirects
+ * `/.md` or `/index.md` aliases to the canonical `.md` path.
+ */
+function markdownNegotiation() {
+	return {
+		name: 'markdown-negotiation',
+		apply: 'serve',
+		configureServer(server) {
+			server.middlewares.stack.unshift({
+				route: '',
+				handle: (req, res, next) => {
+					const rawUrl = req.url ?? '/';
+					const [pathname, query] = rawUrl.split('?');
+
+					const redirectTarget = resolveMarkdownRedirect(pathname);
+					if (redirectTarget) {
+						res.writeHead(301, {
+							Location: query ? `${redirectTarget}?${query}` : redirectTarget,
+						});
+						res.end();
+						return;
+					}
+
+					if (
+						(req.method === 'GET' || req.method === 'HEAD') &&
+						prefersMarkdown(req.headers.accept)
+					) {
+						const mdPath = resolveMarkdownPath(pathname);
+						if (mdPath) {
+							req.url = query ? `${mdPath}?${query}` : mdPath;
+							res.setHeader('Vary', 'Accept');
+						}
+					}
+
+					return next();
+				},
+			});
+		},
+	};
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://bwh.tech',
@@ -127,6 +176,7 @@ export default defineConfig({
 		plugins: [
 			bundleDayjsEsm(),
 			netlifyRedirects(),
+			markdownNegotiation(),
 			// Keeps `import { Button } from 'frappe-ui'` in source but resolves it to
 			// the declaring module, so dev never serves the whole barrel.
 			barrelImports(),
