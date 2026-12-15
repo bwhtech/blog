@@ -7,7 +7,7 @@ pubDate: 2026-12-15
 image: "./og.jpg"
 ---
 
-libredesk is an open-source, self-hosted customer support desk in a single binary. It is a solid and feature-rich alternative to SaaS solutions like Zendesk and Intercom, which charge per-user licensing 🤮
+libredesk is an open-source, self-hosted customer support desk in a single binary, built by Abhinav Raut (software engineer at Zerodha). It is a solid and feature-rich alternative to SaaS solutions like Zendesk and Intercom, which charge per-user licensing 🤮
 
 In this tutorial, we will self-host [libredesk](https://github.com/abhinavxd/libredesk) on a $5/mo Frappe Cloud VM and also see how far you can get with such a simple setup.
 
@@ -19,7 +19,7 @@ Let's get started!
 
 ## Before we begin
 
-The first step is to create an account on Frappe Cloud. Use [this link](https://dashboard.frappe.io/r/b97f2b75c8?utm_source=bwh-libredesk-blog) to get $20 in free credits, which lets you run this server free for 4 months 😂
+The first step is to create an account on Frappe Cloud. Use [this link](https://dashboard.frappe.io/r/b97f2b75c8?utm_source=bwh-libredesk-blog) to get $20 in free credits, which lets you run this small server free for 4 months 😂
 
 ## Creating the VPS
 
@@ -149,7 +149,7 @@ I was surprised to see that such a small server can get you started and keep you
 
 ## Want more?
 
-Want more powerful helpdesk software that is still *open source*? Give [Frappe Helpdesk](https://dashboard.frappe.io/r/b97f2b75c8?product=helpdesk&utm_source=bwh-libredesk-blog) a try too. Frappe Helpdesk additionally brings in:
+Want a more powerful helpdesk software that is still *open source*? Give [Frappe Helpdesk](https://dashboard.frappe.io/r/b97f2b75c8?product=helpdesk&utm_source=bwh-libredesk-blog) a try too. Frappe Helpdesk additionally brings in:
 
 * A dedicated customer portal, where customers can raise and manage their tickets
 * Native voice calling integration for Twilio and Exotel
@@ -161,4 +161,6 @@ It does not have a live chat feature (yet), but with the power of [Frappe Framew
 
 ## Conclusion
 
-Open source is the future, and the future is here. Why vibe code a half-assed ticketing portal when you can get a solid one for free and run it cheaply on a server you fully control (SSH access, firewall, etc.)?
+Open source is the future, and the future is here. Why vibe code a half-assed ticketing portal when you can get a solid one for free and run it cheaply on a server you fully control (SSH access, firewall, etc.)? If you still need more control, you can always build on top of these battle-tested ones.
+
+BTW Frappe Cloud's MCP Server is coming soon, then we don't have to configure VMs or storage buckets manually!
