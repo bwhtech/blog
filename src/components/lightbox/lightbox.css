@@ -1,0 +1,182 @@
+/*
+ * PhotoSwipe, recoloured with frappe-ui tokens. The backdrop is the page's own
+ * surface, so the viewer follows light and dark mode. Loaded with the viewer,
+ * not with the page. Everything is scoped under .lightbox (PhotoSwipe's
+ * mainClass) so it outranks photoswipe.css without !important.
+ */
+
+.lightbox {
+	--pswp-bg: var(--surface-base);
+	--pswp-placeholder-bg: var(--surface-gray-2);
+	--pswp-icon-color: var(--ink-gray-7);
+	--pswp-icon-color-secondary: transparent;
+	--pswp-icon-stroke-color: transparent;
+	--pswp-preloader-color: var(--outline-gray-2);
+	--pswp-preloader-color-secondary: var(--ink-gray-6);
+	--pswp-error-text-color: var(--ink-gray-6);
+	font-family: inherit;
+}
+
+/* Light screenshots on a light backdrop need an edge to read as images. */
+.lightbox .pswp__img:not(.pswp__img--placeholder) {
+	box-shadow:
+		0 0 0 1px var(--outline-gray-1),
+		var(--elevation-lg);
+}
+
+.lightbox .pswp__error-msg {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* ---------- Top bar: counter on the left, zoom and close on the right ---------- */
+
+.lightbox .pswp__top-bar {
+	height: 56px;
+	align-items: center;
+	gap: 4px;
+	padding: 0 12px;
+}
+
+.lightbox .pswp__button {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--radius-full);
+	color: var(--ink-gray-7);
+	opacity: 1;
+	transition: background-color 0.08s ease;
+}
+
+.lightbox .pswp__button:hover {
+	background: var(--surface-gray-2);
+}
+
+.lightbox .pswp__button:active {
+	background: var(--surface-gray-3);
+}
+
+.lightbox .pswp__button:focus-visible {
+	outline: var(--focus-outline-default);
+	outline-offset: 2px;
+}
+
+.lightbox .pswp__button--close {
+	margin-right: 0;
+}
+
+.lightbox-icon {
+	width: 20px;
+	height: 20px;
+	pointer-events: none;
+}
+
+.lightbox .pswp__counter {
+	height: auto;
+	margin: 0 auto 0 8px;
+	font-size: 13px;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink-gray-6);
+	text-shadow: none;
+	opacity: 1;
+}
+
+/* The counter's margin-right: auto already pushes the buttons right. */
+.lightbox .pswp__preloader {
+	width: 36px;
+	height: 36px;
+	margin-right: 0;
+}
+
+.lightbox .pswp__preloader .pswp__icn {
+	top: 2px;
+	left: 2px;
+}
+
+/* Zoomed in, the image runs under the bar. Frosted chips keep the controls readable on top of it. */
+.lightbox.pswp--zoomed-in .pswp__top-bar :is(.pswp__button, .pswp__counter) {
+	background: color-mix(in srgb, var(--surface-base) 82%, transparent);
+	-webkit-backdrop-filter: blur(12px) saturate(180%);
+	backdrop-filter: blur(12px) saturate(180%);
+	box-shadow: 0 0 0 1px var(--outline-gray-1);
+}
+
+.lightbox.pswp--zoomed-in .pswp__top-bar .pswp__button:hover {
+	background: color-mix(in srgb, var(--surface-gray-3) 90%, transparent);
+}
+
+.lightbox.pswp--zoomed-in .pswp__counter {
+	padding: 8px 10px;
+	border-radius: var(--radius-full);
+}
+
+/* ---------- Arrows: round chips at the sides, mouse only ---------- */
+
+.lightbox .pswp__button--arrow {
+	width: 40px;
+	height: 40px;
+	margin-top: -20px;
+	background: var(--surface-gray-2);
+}
+
+.lightbox .pswp__button--arrow:hover {
+	background: var(--surface-gray-3);
+}
+
+.lightbox .pswp__button--arrow--prev {
+	left: 16px;
+}
+
+.lightbox .pswp__button--arrow--next {
+	right: 16px;
+}
+
+/* ---------- Caption: the image's alt text, or its figcaption ---------- */
+
+.lightbox-caption {
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: min(42rem, 100% - 32px);
+	padding: 16px 0 20px;
+	transform: translateX(-50%);
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--ink-gray-7);
+	/* Two lines at most, so the caption never eats into the image's padding. */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	text-wrap: pretty;
+}
+
+.lightbox-caption[hidden] {
+	display: none;
+}
+
+/* Zoomed in, the reader is studying the image, not the caption. */
+.lightbox.pswp--zoomed-in .lightbox-caption {
+	opacity: 0;
+}
+
+@media (max-width: 767px) {
+	.lightbox .pswp__top-bar {
+		height: 52px;
+		padding: 0 6px;
+	}
+
+	/* 44px tap targets on a phone. */
+	.lightbox .pswp__button:not(.pswp__button--arrow) {
+		width: 44px;
+		height: 44px;
+	}
+
+	.lightbox-caption {
+		padding-bottom: max(20px, env(safe-area-inset-bottom));
+	}
+}

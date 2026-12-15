@@ -1,0 +1,30 @@
+---
+/**
+ * Click any image in a post to open it full screen, with zoom. Mounted once by
+ * BlogPostLayout. Behaviour: lightbox.ts (on the page) and lightbox-viewer.ts
+ * (PhotoSwipe, loaded on first use).
+ */
+---
+
+<script>
+	import { initLightbox } from './lightbox';
+
+	initLightbox();
+	document.addEventListener('astro:page-load', initLightbox);
+</script>
+
+<style is:global>
+	.prose-v3 img[data-zoomable] {
+		cursor: zoom-in;
+	}
+
+	.prose-v3 img[data-zoomable]:focus-visible {
+		outline: var(--focus-outline-default);
+		outline-offset: 2px;
+	}
+
+	/* The open copy stands in for it, so the zoom reads as this image lifting off the page. */
+	.prose-v3 img[data-lightbox-source] {
+		visibility: hidden;
+	}
+</style>

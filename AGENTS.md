@@ -154,8 +154,38 @@ every post in `src/pages/blog/[...slug].astro`, so the post needs no import:
   the caption fade with the scroll on every frame. Do not add CSS transitions to
   those; they would lag the finger.
 - It is a port of the CS17 blog's gallery (`NagariaHussain/foss_academy`,
-  `src/components/ui/gallery/`), with frappe-ui colour tokens. That site has an
-  image viewer and this one does not, so Enter does not open the image here.
+  `src/components/ui/gallery/`), with frappe-ui colour tokens. A click on a
+  slide, or Enter on the focused track, opens the slide in the lightbox below.
+
+## Image lightbox
+
+Click any image in a post and it opens full screen, with zoom. Nothing in the
+post has to opt in. `src/components/lightbox/ImageLightbox.astro` is mounted by
+`BlogPostLayout.astro`.
+
+- It is PhotoSwipe 5, split in two. `lightbox.ts` loads with the page (~1.7 kB):
+  it marks the images and listens for clicks and keys. `lightbox-viewer.ts`
+  imports PhotoSwipe and its CSS (~16 kB gzip). It loads on the first hover,
+  focus or click on an image, so a reader who never opens one never downloads it.
+- An image opens if it is in `.prose-v3`, is not inside a link, and is not
+  inside `.not-prose`. `<Gallery>` slides are the exception: the gallery is
+  `.not-prose` for its own styling, but its slides open too. Thumbnails do not.
+- All the images in a post are one set, in page order. The caption is the
+  gallery caption, the `<figcaption>`, or the alt text, in that order.
+- Zoom: click or double-tap, the wheel, a pinch, `Z`, `+` / `-`, and `0` to fit.
+  The click-to-zoom level is the file at full size, or 2× for an image that
+  already fits. The limit is 2× full size, enough to read small text in a
+  screenshot.
+- The backdrop is `--surface-base`, so the viewer follows light and dark mode.
+  The colours are frappe-ui tokens, in `lightbox.css`.
+- The image on the page is hidden while open (`data-lightbox-source`), so the
+  zoom reads as the image itself lifting off. If it has scrolled off screen,
+  PhotoSwipe fades instead. On a gallery slide, the viewer sends a
+  `gallery:show` event so the gallery turns to the slide being shown, and the
+  zoom back lands on it.
+- `photoswipe` is in `optimizeDeps.include` in `astro.config.mjs`. Only a
+  dynamic import reaches it, and without that line Vite finds it on the first
+  click in `astro dev` and reloads the page instead of opening the image.
 
 ## Styling and Vue islands
 

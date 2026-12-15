@@ -187,7 +187,10 @@ export default defineConfig({
 		// rather than hand it to Node as a prebuilt external. dayjs is listed for the
 		// same reason bundleDayjsEsm exists; the dev server needs both.
 		ssr: { noExternal: ['frappe-ui', 'dayjs'] },
-		// Not pre-bundlable: the dep optimiser cannot read .vue source.
-		optimizeDeps: { exclude: ['frappe-ui'] },
+		// Not pre-bundlable: the dep optimiser cannot read .vue source. PhotoSwipe is
+		// only reached through the lightbox's dynamic import, which the optimiser
+		// does not crawl at startup: left to find it on the first click, Vite
+		// reloads the page instead of opening the image.
+		optimizeDeps: { exclude: ['frappe-ui'], include: ['photoswipe'] },
 	},
 });

@@ -8,6 +8,7 @@ import { GalleryIndicators } from './gallery-indicators';
  * The visual indicators follow the scroll every frame in GalleryIndicators.
  */
 export class GalleryController {
+	private readonly root: HTMLElement;
 	private readonly track: HTMLElement;
 	private readonly slides: HTMLImageElement[];
 	private readonly thumbs: HTMLElement[];
@@ -32,6 +33,7 @@ export class GalleryController {
 	}
 
 	constructor(root: HTMLElement) {
+		this.root = root;
 		this.track = root.querySelector('[data-gallery-track]')!;
 		this.slides = [...this.track.querySelectorAll('img')];
 		this.thumbs = [...root.querySelectorAll<HTMLElement>('[data-gallery-thumb]')];
@@ -54,6 +56,10 @@ export class GalleryController {
 		this.thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => this.goTo(index)));
 		this.prev?.addEventListener('click', () => this.goTo(this.index - 1));
 		this.next?.addEventListener('click', () => this.goTo(this.index + 1));
+		// The lightbox turns the gallery to the slide it shows, so it can zoom back into it.
+		this.root.addEventListener('gallery:show', (event) => {
+			this.goTo((event as CustomEvent<number>).detail, { instant: true });
+		});
 		this.render();
 		this.autoplay?.start();
 	}
