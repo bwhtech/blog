@@ -1,6 +1,6 @@
 ---
 title: "Self-hosting libredesk with Frappe Cloud VPS"
-description: "An open-source helpdesk on a ₹500/mo server, with AI features and offsite backups."
+description: "A feature-rich and open-source helpdesk on a cheap VM, with AI features and offsite backups."
 authors: [hussain-nagaria]
 tags: [Tutorial, Self-hosting, Frappe Cloud, libredesk]
 pubDate: 2026-12-15
