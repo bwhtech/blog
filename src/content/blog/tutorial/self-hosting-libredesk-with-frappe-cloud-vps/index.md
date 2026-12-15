@@ -1,17 +1,17 @@
 ---
-title: "Self-hosting LibreDesk with Frappe Cloud VPS"
+title: "Self-hosting libredesk with Frappe Cloud VPS"
 description: "An open-source helpdesk on a ₹500/mo server, with AI features and offsite backups."
 authors: [hussain-nagaria]
-tags: [Tutorial, Self-hosting, Frappe Cloud, LibreDesk]
+tags: [Tutorial, Self-hosting, Frappe Cloud, libredesk]
 pubDate: 2026-12-15
 image: "./og.jpg"
 ---
 
-LibreDesk is an open-source, self-hosted customer support desk in a single binary. It is a solid and feature-rich alternative to SaaS solutions like Zendesk and Intercom, which charge per-user licensing 🤮
+libredesk is an open-source, self-hosted customer support desk in a single binary. It is a solid and feature-rich alternative to SaaS solutions like Zendesk and Intercom, which charge per-user licensing 🤮
 
-In this tutorial, we will self-host [LibreDesk](https://github.com/abhinavxd/libredesk) on a $5/mo Frappe Cloud VM and also see how far you can get with such a simple setup.
+In this tutorial, we will self-host [libredesk](https://github.com/abhinavxd/libredesk) on a $5/mo Frappe Cloud VM and also see how far you can get with such a simple setup.
 
-![LibreDesk inbox with a conversation open](./libredesk-inbox.png)
+![libredesk inbox with a conversation open](./libredesk-inbox.png)
 
 It has all the standard features you would expect from helpdesk software, and then some. BTW, it is built with Go and uses very few resources, so it runs smoothly on the cheapest Ubuntu VM on Frappe Cloud. We will even configure offsite backups and AI features!
 
@@ -57,7 +57,7 @@ Now go to the **Networking** tab and grab the public IPv6 address:
 
 Now, I could show you all the commands to run, but let's be honest: I do not do that by hand these days. Here is what I do:
 
-![Prompting a coding agent with the server address and the LibreDesk installation guide](./agent-prompt.png)
+![Prompting a coding agent with the server address and the libredesk installation guide](./agent-prompt.png)
 
 I gave my agent the server address and the [installation guide](https://docs.libredesk.io/getting-started/installation#binary), then let it cook.
 
@@ -65,7 +65,7 @@ In the meantime, I went and pointed a domain (an `AAAA` record for IPv6) to my s
 
 The agent got to work. It decided to use Nginx, so I asked it to use Caddy instead:
 
-![The agent's task list: install PostgreSQL, Redis and Caddy, then configure LibreDesk](./agent-caddy.png)
+![The agent's task list: install PostgreSQL, Redis and Caddy, then configure libredesk](./agent-caddy.png)
 
 It was done in a few minutes. Then I asked it to configure the domain and SSL certificate, which is straightforward with Caddy:
 
@@ -79,7 +79,7 @@ Please change the password it created for you before you proceed (the agent sugg
 
 Now we can open `libredesk.bwh.tech` and log in using the above credentials:
 
-![LibreDesk admin settings after the first login](./libredesk-settings.png)
+![libredesk admin settings after the first login](./libredesk-settings.png)
 
 You can start by connecting your inbox:
 
@@ -87,9 +87,9 @@ You can start by connecting your inbox:
 
 Then invite agents.
 
-At this point, feel free to explore other features like automation rules, role permissions, macros, etc. LibreDesk also gives you a REST API and webhooks:
+At this point, feel free to explore other features like automation rules, role permissions, macros, etc. libredesk also gives you a REST API and webhooks:
 
-![Creating a new webhook in LibreDesk](./libredesk-api-webhooks.png)
+![Creating a new webhook in libredesk](./libredesk-api-webhooks.png)
 
 I found the "Help center" feature to be pretty good and sophisticated:
 
@@ -105,9 +105,9 @@ After creating the API key, click on **How to call**:
 
 ![The How to call dialog with the base URL and an example request](./fc-llm-how-to-call.png)
 
-Then head back to LibreDesk settings and add the credentials:
+Then head back to libredesk settings and add the credentials:
 
-![LibreDesk AI provider settings with the model, base URL and API key filled in](./libredesk-ai-settings.png)
+![libredesk AI provider settings with the model, base URL and API key filled in](./libredesk-ai-settings.png)
 
 Hit **Save** and **Test connection** to check that everything is correct. You can do the same for the embedding model (so the AI agent can index and answer from help articles). Now you can follow [the official guide](https://docs.libredesk.io/configuration/ai) to set up your AI agents.
 
@@ -129,7 +129,7 @@ Then ask your agent to set up an offsite backup cron job with a **retention poli
 
 ## Ready for production?
 
-It depends. I did some benchmarking to see how far you can get with a 1 GB RAM / 12 GB disk server. One big improvement you can make is to store user-uploaded files in object storage too (LibreDesk supports this out of the box). Just create another bucket for it.
+It depends. I did some benchmarking to see how far you can get with a 1 GB RAM / 12 GB disk server. One big improvement you can make is to store user-uploaded files in object storage too (libredesk supports this out of the box). Just create another bucket for it.
 
 If you do that, you can **push** the server to store ~400k tickets (~2.7M replies). Again, you would want to stop well before that because of RAM constraints. It can comfortably handle **75k–100k tickets (450k–600k replies)** with snappy search (~2–3 years at 100 tickets/day), and up to **~300k–450k tickets** on disk if slower cold full-text searches are acceptable.
 
@@ -155,7 +155,7 @@ Want more powerful helpdesk software that is still *open source*? Give [Frappe H
 * Native voice calling integration for Twilio and Exotel
 * Custom buttons and scripts directly on the ticket page, to run arbitrary logic, call external apps, or create related documents
 
-It isn't a single binary like LibreDesk, but it is totally worth the extra resources IMO. Frappe Cloud has first-class support for running Helpdesk, plus you get a product warranty directly from Frappe themselves.
+It isn't a single binary like libredesk, but it is totally worth the extra resources IMO. Frappe Cloud has first-class support for running Helpdesk, plus you get a product warranty directly from Frappe themselves.
 
 It does not have a live chat feature (yet), but with the power of [Frappe Framework](https://frappe.io/framework), you can easily build one.
 
