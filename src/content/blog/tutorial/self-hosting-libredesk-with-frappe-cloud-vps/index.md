@@ -7,15 +7,15 @@ pubDate: 2026-12-15
 image: "./og.jpg"
 ---
 
-In this tutorial, we will self-host [LibreDesk](https://github.com/abhinavxd/libredesk) on a $5/mo (₹500/mo) Frappe Cloud VM to get started. LibreDesk is an open-source, self-hosted customer support desk in a single binary.
+LibreDesk is an open-source, self-hosted customer support desk in a single binary. It is a solid and feature-rich alternative to SaaS solutions like Zendesk and Intercom, which charge per-user licensing 🤮
 
-It is a solid and feature-rich alternative to SaaS solutions like Zendesk and Intercom, which charge per-user licensing 🤮
+In this tutorial, we will self-host [LibreDesk](https://github.com/abhinavxd/libredesk) on a $5/mo Frappe Cloud VM and also see how far you can get with such a simple setup.
 
 ![LibreDesk inbox with a conversation open](./libredesk-inbox.png)
 
-It has all the standard features you would expect from helpdesk software, and then some.
+It has all the standard features you would expect from helpdesk software, and then some. BTW, it is built with Go and uses very few resources, so it runs smoothly on the cheapest Ubuntu VM on Frappe Cloud. We will even configure offsite backups and AI features!
 
-BTW, it is built with Go and uses very few resources, so it runs smoothly on the cheapest Ubuntu VM on Frappe Cloud. Let's get started!
+Let's get started!
 
 ## Before we begin
 
